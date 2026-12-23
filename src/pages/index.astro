@@ -1,0 +1,117 @@
+---
+import Base from "../layouts/Base.astro";
+import Section from "../components/Section.astro";
+import FutureLink from "../components/FutureLink.astro";
+import Pic from "../components/Pic.astro";
+import "../styles/page.css";
+import { TEL, NOTE, houses, groups, terms, diary, built, builtMore } from "../data";
+const b = import.meta.env.BASE_URL.replace(/\/$/, "") + "/img/";
+const nav = [["#new", "Нові"], ["#sale", "У продажу"], ["#terms", "Умови"], ["#diary", "Хід будівництва"], ["#company", "Компанія"], ["#contacts", "Контакти"]];
+const fmt = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0");
+const AREA = 45, BUDGET = 140000;
+const org = { "@context": "https://schema.org", "@type": "Organization", name: "GLOBUS", foundingDate: "2016", telephone: "+380676777772", email: "info@globus.org.ua", address: { "@type": "PostalAddress", streetAddress: "вул. Героїв Майдану, 19а", addressLocality: "Сокільники", addressCountry: "UA" }, sameAs: ["https://www.instagram.com/globusbud/", "https://www.facebook.com/globusnovobud/", "https://t.me/globusnovobud", "https://www.youtube.com/channel/UC94lXRC5pR5-oTCu9sCrc5Q"] };
+---
+<Base lang="uk" title="Квартири у Львові та Сокільниках від забудовника GLOBUS" description="S-10 від 1100 $/м², Ecliptica від 1250, 8020 від 1660, Balance від 1800, готові будинки від 2900 $/м². Оберіть будинок за бюджетом і подзвоніть.">
+  <script is:inline type="application/ld+json" slot="head" set:html={JSON.stringify(org)} />
+  <header class="top" slot="header">
+    <div class="wrap top__in">
+      <a class="top__logo" href="#top"><img src={`${b}logo-dark.png`} width="479" height="106" alt="GLOBUS, будівельна компанія" /></a>
+      <nav class="top__nav" aria-label="Головна навігація">{nav.map(([h, t]) => <a href={h}>{t}</a>)}</nav>
+      <a class="top__tel" href={TEL.href}>{TEL.label}</a>
+      <button class="top__menu" type="button" aria-expanded="false" aria-controls="mnav">Меню</button>
+    </div>
+    <nav id="mnav" class="mnav" aria-label="Меню" hidden>{nav.map(([h, t]) => <a href={h}>{t}</a>)}<a href={TEL.href}>{TEL.label}</a></nav>
+  </header>
+
+  <Section id="hero" class="hero" rec="R-001,R-008,R-009">
+    <div class="hero__stage">
+      <h1>Квартири у Львові й Сокільниках від 1100 $/м²</h1>
+      <div class="sky" role="group" aria-label="Будинки за ціною квадратного метра">
+        {houses.map((h, i) => (
+          <button class="bar" type="button" data-id={h.id} data-price={h.price} data-name={h.name} data-addr={h.addr} data-status={h.status} aria-pressed={i === 0 ? "true" : "false"} style={`--p:${(h.price / 2900).toFixed(4)};--i:${i}`}>
+            <span class="bar__price">{h.price}&nbsp;$<span class="visually-hidden"> за м²</span></span>
+            <span class="bar__pic"><Pic name={`h-${h.id}`} widths={[h.w, 360]} w={h.w} h={h.h} sizes="(max-width: 820px) 60vw, 24vw" alt={`${h.name}: ${h.render ? "візуалізація фасаду" : "фасад будинку"}`} eager high={i === 0} /><span class="bar__name">{h.short}</span></span>
+          </button>
+        ))}
+      </div>
+    </div>
+    <div class="pick">
+      <div class="wrap pick__in">
+        <div class="pick__ctl"><label for="area">Площа <output id="area-o" for="area">{AREA} м²</output></label><input id="area" type="range" min="35" max="120" step="1" value={AREA} /></div>
+        <div class="pick__ctl"><label for="budget">Бюджет <output id="budget-o" for="budget">{fmt(BUDGET)} $</output></label><input id="budget" type="range" min="40000" max="350000" step="5000" value={BUDGET} /></div>
+        <div class="pick__sel">
+          <p class="pick__sum" id="sum" aria-live="polite">У бюджет вкладаються всі 8 будинків</p>
+          <p class="pick__house"><strong id="s-name">{houses[0].name}</strong> <span id="s-meta">{houses[0].addr}. {houses[0].status}</span></p>
+          <p class="pick__cost"><span id="s-cost">{AREA} м² від {fmt(AREA * houses[0].price)} $</span></p>
+        </div>
+        <a class="btn" href={TEL.href}>Запитати про квартиру</a>
+      </div>
+      <p class="wrap pick__note">Розрахунок за найнижчою ціною метра в будинку. Наявність і точну ціну підкаже відділ продажу. Частина зображень: візуалізації.</p>
+    </div>
+  </Section>
+
+  <Section id="new" class="new wrap" rec="R-003">
+    <h2 class="h2" data-reveal>Два нові будинки</h2>
+    <article class="new__a" data-reveal>
+      <figure><Pic name="n-s10" widths={[1800, 900, 720]} w={1800} h={1165} sizes="(max-width: 820px) 100vw, 60vw" alt="GLOBUS S-10: світлий будинок із балконами, двір із дитячим майданчиком" /><figcaption>Візуалізація</figcaption></figure>
+      <div class="new__txt"><h3>GLOBUS S-10</h3><p>Сокільники, вул. Генерала Тарнавського, 4</p><p class="new__p">від 1100&nbsp;$/м²</p><p>Продаж відкрито.</p><a class="btn" href={TEL.href}>Дізнатися про квартири</a></div>
+    </article>
+    <article class="new__b" data-reveal>
+      <figure><Pic name="n-8020" widths={[1400, 900, 720]} w={1400} h={1049} sizes="(max-width: 820px) 100vw, 45vw" alt="GLOBUS 8020: дев'ятиповерховий будинок із терасами край осіннього парку" /><figcaption>Візуалізація</figcaption></figure>
+      <div class="new__txt"><h3>GLOBUS 8020</h3><p>вул. Жасминова</p><p class="new__p">від 1660&nbsp;$/м²</p><p>Відкрито бронювання.</p><a class="btn btn--line" href={TEL.href}>Забронювати дзвінком</a></div>
+    </article>
+  </Section>
+
+  <Section id="sale" class="sale" rec="R-002">
+    <div class="wrap"><h2 class="h2">Що продається зараз</h2>
+      {groups.map((g) => (
+        <div class="grp"><h3>{g.t}</h3><ul>{g.rows.map((r) => (
+          <li class="row"><Pic name={`t-${r.img}`} widths={["wc", "mer"].includes(r.img) ? [310] : [720, 360]} w={["wc", "mer"].includes(r.img) ? 310 : 720} h={["wc", "mer"].includes(r.img) ? 207 : 480} sizes="180px" alt={`${r.n}, вигляд будинку`} />
+            <div class="row__n"><h4>{r.n}</h4><p>{r.a}</p></div><p class="row__d">{r.d}</p><p class="row__p">{r.p}</p><FutureLink class="row__l" note={NOTE}>Планування</FutureLink></li>))}</ul></div>
+      ))}
+    </div>
+  </Section>
+
+  <Section id="terms" class="terms wrap" rec="R-004">
+    <div class="terms__h"><h2 class="h2">Скільки внести спочатку</h2><p>Для S-10, 8020, Balance та Central Park умови підкаже відділ продажу.</p><a class="link" href={TEL.href}>{TEL.label}</a></div>
+    <dl class="terms__l">{terms.map((t) => <div><dt>{t.first}</dt><dd><strong>{t.n}</strong>{t.t}</dd></div>)}</dl>
+  </Section>
+
+  <Section id="diary" class="diary" rec="R-005">
+    <div class="wrap"><h2 class="h2">Хід будівництва</h2>
+      <div class="diary__in">
+        <div class="stage" aria-hidden="true">{diary.map((d, i) => <Pic name={d.img} widths={[1600, 900, 720]} w={1600} h={1200} sizes="(max-width: 820px) 100vw, 58vw" alt={d.alt} class={i === 0 ? "on" : ""} />)}</div>
+        <ol class="log">{diary.map((d, i) => (
+          <li><button class="entry" type="button" data-i={i} aria-pressed={i === 0 ? "true" : "false"}><span class="entry__d">{d.date}</span><span class="entry__n">{d.n}</span></button>
+            <Pic class="log__pic" name={d.img} widths={[900, 720]} w={1600} h={1200} sizes="100vw" alt={d.alt} />
+            <ul class="works">{d.w.map((x) => <li>{x}</li>)}</ul></li>))}</ol>
+      </div>
+      <FutureLink class="diary__all" note={NOTE}>Усі звіти з 2020 року</FutureLink>
+    </div>
+  </Section>
+
+  <Section id="company" class="co" rec="R-007">
+    <Pic class="co__pic" name="c-main" widths={[1900, 900, 720]} w={1900} h={1300} sizes="(max-width: 820px) 100vw, 55vw" alt="Скляні балкони та світлий фасад готового будинку GLOBUS" />
+    <div class="co__txt"><h2 class="h2">Будуємо зі свого бетону</h2>
+      <p class="co__lead">GLOBUS працює у Львові з 2016 року. Бетон на майданчики їде з двох власних заводів.</p>
+      <dl><div><dt>10 років</dt><dd>на ринку нерухомості</dd></div><div><dt>50+</dt><dd>працівників у головному офісі</dd></div><div><dt>20 980 м²</dt><dd>бізнес-центр класу А Washington Tower, 2022 рік</dd></div></dl>
+    </div>
+  </Section>
+
+  <Section id="built" class="built wrap" rec="R-006">
+    <h2 class="h2">Тут уже живуть</h2>
+    <div class="built__g">{built.map((x) => <figure data-reveal><Pic name={x.img} widths={[x.w, 900, 720]} w={x.w} h={x.h} sizes="(max-width: 820px) 100vw, 50vw" alt={`${x.n}, ${x.a}`} /><figcaption><h3>{x.n}</h3><p>{x.a}</p></figcaption></figure>)}</div>
+    <ul class="built__m">{builtMore.map((x) => <li><h3>{x.n}</h3><p>{x.a}</p></li>)}</ul>
+    <p class="built__e">У цих чотирьох будинках усі квартири продано.</p>
+  </Section>
+
+  <footer class="foot" slot="footer">
+    <Section id="contacts" class="wrap foot__in" rec="R-008">
+      <div class="foot__main"><h2 class="h2">Приїжджайте у Сокільники</h2><p>Відділ продажу: вул. Героїв Майдану, 19а</p><a class="foot__big" href={TEL.href}>{TEL.label}</a><a class="foot__mail" href="mailto:info@globus.org.ua">info@globus.org.ua</a><a class="foot__mail" href="https://www.google.com/maps/search/?api=1&query=GLOBUS+Сокільники+Героїв+Майдану+19а" rel="noopener">Відкрити на карті</a></div>
+      <div class="foot__bars" aria-hidden="true">{houses.map((h) => <i style={`--p:${(h.price / 2900).toFixed(3)}`}></i>)}</div>
+      <div class="foot__soc"><img src={`${b}logo-light.png`} width="479" height="106" alt="GLOBUS" loading="lazy" /><a href="https://www.instagram.com/globusbud/" rel="noopener">Instagram</a><a href="https://www.facebook.com/globusnovobud/" rel="noopener">Facebook</a><a href="https://t.me/globusnovobud" rel="noopener">Telegram</a><a href="https://www.youtube.com/channel/UC94lXRC5pR5-oTCu9sCrc5Q" rel="noopener">YouTube</a><FutureLink note={NOTE}>Документи</FutureLink><FutureLink note={NOTE}>Політика конфіденційності</FutureLink></div>
+    </Section>
+  </footer>
+  <a class="callbar" slot="footer" href={TEL.href}>Подзвонити: {TEL.label}</a>
+  <script src="../scripts/page.ts"></script>
+</Base>
